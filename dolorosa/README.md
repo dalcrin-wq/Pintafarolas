@@ -1,0 +1,24 @@
+# La Dolorosa
+
+Ruta de bares para gente que no quiere pagar. Nuestra versión de «La Cuenta» (2Tomatoes) con la receta de Garabatrola:
+la tele es la mesa del bar (`index.html`) y cada móvil es tu mano de cartas (`play.html`), entrando por QR.
+
+## Reglas (las de La Cuenta)
+- Cada ronda es un bar. En tu turno juegas una carta; durante el bar no se roba.
+- Tapas en tres columnas (carne, pescado, verdura): cada tapa vale igual o más que la última de su columna.
+- Vino siempre; de 5 en 5, cada botella del grupo cuesta 10, 20, 30, 40, 50 €.
+- Café: con las tres columnas empezadas; después solo café o baño.
+- Quemado (cierra columna y resta), Premium (dobla), Cambio de sentido, Baño (no estás si piden la cuenta), Cumple (+40 €, puedes pasar, no pagas).
+- Pedir la cuenta: obligado si no puedes jugar (y tiras la mano); voluntario cuando se han jugado tantas cartas como jugadores (+1 carta para siempre y descartas las que quieras).
+- Con la cuenta pedida: propina (cualquiera), a medias y a pachas (quien la pidió).
+- Ahorros iniciales: 900 € (3) … 1400 € (8). Acaba cuando alguien se queda sin dinero; gana quien más conserve.
+
+## Técnica
+- Comparte el proyecto Firebase de Garabatrola (`rooms/{código}` con `game: "dolorosa"`).
+- La tele es el árbitro: los móviles escriben su petición en `intents/{uid}` y la tele aplica `js/rules.js` y publica la partida en `g`.
+- Sonidos: efectos de Garabatrola (`../audio/sfx`) y otros sintetizados (`js/sound.js`); música: los temas de sala.
+- Modo ligero (`?ligero=1`), sin modo oscuro automático, QR negro sobre blanco, versión en el menú y actualización sola.
+
+## Pruebas
+- `node test/sim.mjs`: 4000 partidas al azar contra el motor de reglas.
+- `python3 test/make.py && node test/bots.mjs 4 420 /tmp/ld`: partida entera en Chrome con bots y Firebase falso (capturas y fotogramas).
