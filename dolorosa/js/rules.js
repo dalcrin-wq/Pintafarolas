@@ -18,7 +18,7 @@
 import { CARDS, TYPES, ALL_IDS, BARES } from "./cards.js";
 
 export const HAND = 5;
-export const MAX_TOKENS = 3;
+export const MAX_TOKENS = 2; // la ficha de aumento: +1 por una cara, +2 por la otra
 export const MIN_PLAYERS = 3;
 export const MAX_PLAYERS = 8;
 export const SAVINGS = { 2: 800, 3: 900, 4: 1000, 5: 1100, 6: 1200, 7: 1300, 8: 1400 };
@@ -48,7 +48,7 @@ export function newGame(uids, { rnd = Math.random, savings } = {}) {
     G.stats[u] = { bills: 0, paid: 0, banyo: 0, vinos: 0, cafes: 0, cumples: 0, propinas: 0, cortes: 0, quemados: 0, gratis: 0 };
   }
   G.start = start;
-  newRound(G, 0, rnd);
+  newRound(G, Math.floor(rnd() * uids.length), rnd);
   return G;
 }
 

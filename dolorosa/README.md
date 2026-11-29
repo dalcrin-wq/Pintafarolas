@@ -5,11 +5,11 @@ la tele es la mesa del bar (`index.html`) y cada móvil es tu mano de cartas (`p
 
 ## Reglas (las de La Cuenta)
 - Cada ronda es un bar. En tu turno juegas una carta; durante el bar no se roba.
-- Tapas en tres columnas (carne, pescado, verdura): cada tapa vale igual o más que la última de su columna.
+- Tapas en tres columnas (carne, pescado, verdura): cada tapa vale igual o más que la última de su columna. Las del original: 8 platos por tipo (10 a 70 € y uno de 100 €), dos cartas de cada.
 - Vino siempre; de 5 en 5, cada botella del grupo cuesta 10, 20, 30, 40, 50 €.
 - Café: con las tres columnas empezadas; después solo café o baño.
 - Quemado (cierra columna y resta), Premium (dobla), Cambio de sentido, Baño (no estás si piden la cuenta), Cumple (+40 €, puedes pasar, no pagas).
-- Pedir la cuenta: obligado si no puedes jugar (y tiras la mano); voluntario cuando se han jugado tantas cartas como jugadores (+1 carta para siempre y descartas las que quieras).
+- Pedir la cuenta: obligado si no puedes jugar (y tiras la mano); voluntario cuando se han jugado tantas cartas como jugadores (+1 carta para siempre, hasta +2 como la ficha de doble cara, y descartas las que quieras).
 - Con la cuenta pedida: propina (cualquiera), a medias y a pachas (quien la pidió).
 - Ahorros iniciales: 900 € (3) … 1400 € (8). Acaba cuando alguien se queda sin dinero; gana quien más conserve.
 
@@ -17,7 +17,7 @@ la tele es la mesa del bar (`index.html`) y cada móvil es tu mano de cartas (`p
 - Comparte el proyecto Firebase de Garabatrola (`rooms/{código}` con `game: "dolorosa"`).
 - La tele es el árbitro: los móviles escriben su petición en `intents/{uid}` y la tele aplica `js/rules.js` y publica la partida en `g`.
 - Carta de bar español de toda la vida (bravas, chipirones, callos, chocos, pulpo a la gallega, rabo de toro…). Cada carta lleva su «grito» y Paco lo canta al jugarla.
-- Voz de Paco (`js/voz.js`): grabaciones en `audio/voz/<código>.mp3` si existen (códigos `g-c35`, `s-propina`…); si no, la voz en español del navegador.
+- Voz de Paco (`js/voz.js`): grabaciones en `audio/voz/<código>.mp3` si existen (códigos de `audio/voz/guion.tsv`: `g-patatas-bravas`, `s-propina`…); si no, la voz en español del navegador.
 - Música propia: `python3 tools/rumba.py` compone una rumba flamenca en MIDI (guitarra española con rasgueo y golpes, falseta en frigio de Mi, castañuelas con carretillas, cajón, palmas y bajo) y la toca con el banco de sonidos FluidR3 (licencia MIT). Muy bajita en la partida.
 - Ambiente: `python3 tools/murmullo.py` sienta a once mesas a charlar en castellano (voces espeak-ng/MBROLA), lejos y con eco, más vasos y platos. Todo suena en bucle sin corte con Web Audio.
 - Efectos de Garabatrola (`../audio/sfx`) y otros sintetizados (corcho, cisterna, caja registradora, campana del bote…).

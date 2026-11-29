@@ -142,7 +142,7 @@ function showMenu() {
         <button class="btn" id="howto">Cómo se juega</button>
         <button class="btn ghost" id="settings">Ajustes</button>
       </div>
-      <div class="menu-cards">${["c13", "c35", "c27", "c50", "c70", "c77"].map((id, i) => `<div class="mc mc${i}">${cardHTML(id)}</div>`).join("")}</div>
+      <div class="menu-cards">${["c14", "c36", "c26", "c50", "c70", "c77"].map((id, i) => `<div class="mc mc${i}">${cardHTML(id)}</div>`).join("")}</div>
       <div class="paco menu-paco talk"><div class="paco-face">🤵</div><div class="bubble" id="bubble">${esc(line("bienvenida"))}</div></div>
       <p class="version">versión ${VERSION}${esLigero() ? " · modo ligero" : ""}</p>
     </section>`, "s-menu");
@@ -581,18 +581,18 @@ function animateNew() {
       fly(from, el);
       Sound.play("carta");
       if (e.premium) { Sound.play("fanfarria", { at: 0.4, vol: 0.5 }); comanda(`${c.grito} ${SHOUT.premium}`, null, "premium", { n }, 0.6); }
-      else comanda(c.grito, `g-${e.id}`, c.v >= 60 ? "tapaCara" : c.v <= 10 ? "tapaBarata" : "tapa", { n, d: c.name });
+      else comanda(c.grito, c.voz, c.v >= 60 ? "tapaCara" : c.v <= 10 ? "tapaBarata" : "tapa", { n, d: c.name });
       break;
     }
     case "vino":
       fly(from, find(e.id));
       Sound.play("corcho");
-      comanda(c.grito + (e.premium ? ` ${SHOUT.premium}` : ""), e.premium ? null : `g-${e.id}`, (e.n - 1) % 5 === 4 ? "vinoCaro" : "vino", { n }, (e.n - 1) % 5 === 4 ? 1 : 0.4);
+      comanda(c.grito + (e.premium ? ` ${SHOUT.premium}` : ""), e.premium ? null : c.voz, (e.n - 1) % 5 === 4 ? "vinoCaro" : "vino", { n }, (e.n - 1) % 5 === 4 ? 1 : 0.4);
       break;
     case "cafe":
       fly(from, find(e.id));
       Sound.play("cucharilla");
-      comanda(c.grito, `g-${e.id}`, e.n > 1 ? "cafeMas" : "cafe", { n }, e.n > 1 ? 0.4 : 0.9);
+      comanda(c.grito, c.voz, e.n > 1 ? "cafeMas" : "cafe", { n }, e.n > 1 ? 0.4 : 0.9);
       break;
     case "quemado": {
       const el = find(e.id)?.closest(".slot");

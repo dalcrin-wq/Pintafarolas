@@ -1,5 +1,5 @@
 // La baraja de La Dolorosa: 100 cartas.
-//   48 tapas (16 de carne, 16 de pescado, 16 de verdura), 10 vinos y 42 especiales.
+//   48 tapas (16 de carne, 16 de pescado, 16 de verdura: 8 platos x 2), 10 vinos y 42 especiales.
 // Los nombres y los chistes son nuestros; las reglas, las de «La Cuenta» de 2Tomatoes.
 
 export const TYPES = ["carne", "pescado", "verdura"];
@@ -9,61 +9,38 @@ export const TYPE_INFO = {
   verdura: { label: "Verdura", color: "#4f8a35", soft: "#dbe9c8", em: "🥔" },
 };
 
+// Las tapas del juego original: 8 platos por tipo (10, 20, 30, 40, 50, 60, 70 y 100 €), dos cartas de cada uno.
 // [precio, nombre, dibujo, lo que canta Paco a la cocina]
 const TAPAS = {
   carne: [
-    [10, "Montadito de lomo", "🥖", "¡Échame un montadito de lomo!"],
-    [10, "Chistorra", "🌭", "¡Una de chistorra, que pique!"],
-    [15, "Albóndigas en salsa", "🧆", "¡Albóndigas pa la mesa!"],
-    [20, "Croquetas de jamón", "🥟", "¡Media de croquetas, de las de la abuela!"],
-    [20, "Pincho moruno", "🍢", "¡Échame un pincho moruno!"],
-    [25, "Callos a la madrileña", "🍲", "¡Una de callos, bien calentitos!"],
-    [30, "Oreja a la plancha", "👂", "¡Oreja a la plancha, con su ajito!"],
-    [30, "Chorizo a la sidra", "🌭", "¡Chorizo a la sidra, marchando!"],
-    [35, "Torreznos de Soria", "🥓", "¡Torreznos, que crujan!"],
-    [40, "Flamenquín cordobés", "🥖", "¡Un flamenquín pa la mesa!"],
-    [45, "Carrillada al Pedro Ximénez", "🍖", "¡Carrillada, oído cocina!"],
-    [50, "Rabo de toro", "🐂", "¡Una de rabo de toro!"],
-    [55, "Secreto ibérico", "🥩", "¡Secreto ibérico, y no se lo digas a nadie!"],
-    [60, "Solomillo al whisky", "🥃", "¡Solomillo al whisky, marchando!"],
-    [70, "Chuletón", "🥩", "¡Un chuletón, vuelta y vuelta!"],
-    [80, "Jamón de bellota", "🍖", "¡Corta jamón del bueno, del de bellota!"],
+    [10, "Chorizo", "🥓", "¡Un chorizo pa la mesa!"],
+    [20, "Croquetas", "🥟", "¡Media de croquetas, de las de la abuela!"],
+    [30, "Albóndigas", "🧆", "¡Albóndigas en salsa, marchando!"],
+    [40, "Pinchito moruno", "🍢", "¡Échame un pinchito moruno!"],
+    [50, "Morcilla", "🌭", "¡Una de morcilla de Burgos!"],
+    [60, "Callos", "🍲", "¡Una de callos, bien calentitos!"],
+    [70, "Rabo de toro", "🐂", "¡Una de rabo de toro!"],
+    [100, "Jamón de Jabugo", "🍖", "¡Corta jamón, del de Jabugo!"],
   ],
   pescado: [
-    [10, "Boquerones en vinagre", "🐟", "¡Unos boquerones en vinagre!"],
-    [10, "Gilda", "🌶️", "¡Échame una gilda!"],
-    [15, "Mejillones al vapor", "🦪", "¡Mejillones al vapor, marchando!"],
-    [20, "Calamares a la romana", "🦑", "¡Una de calamares!"],
-    [20, "Chocos fritos", "🦑", "¡Una de chocos, de Huelva!"],
-    [25, "Pescaíto frito", "🐟", "¡Pescaíto frito pa la mesa!"],
-    [30, "Chipirones a la plancha", "🦑", "¡Unos chipirones a la plancha!"],
-    [30, "Gambas al ajillo", "🦐", "¡Gambas al ajillo, que chisporroteen!"],
-    [35, "Tigres", "🐯", "¡Una de tigres!"],
-    [40, "Pulpo a la gallega", "🐙", "¡Pulpo a la gallega, bien de pimentón!"],
-    [45, "Bacalao rebozado", "🐟", "¡Bacalao rebozado, marchando!"],
-    [50, "Sepia a la plancha", "🦑", "¡Sepia a la plancha, con su alioli!"],
-    [55, "Navajas", "🔪", "¡Unas navajas!"],
-    [60, "Zamburiñas", "🐚", "¡Zamburiñas pa la mesa!"],
-    [70, "Cigalas", "🦞", "¡Cigalas! ¡Hoy tiramos la casa por la ventana!"],
-    [80, "Percebes", "🦀", "¡Percebes! ¡Alguien ha cobrado hoy!"],
+    [10, "Mejillones", "🦪", "¡Unos mejillones!"],
+    [20, "Sardinas fritas", "🐟", "¡Unas sardinas fritas!"],
+    [30, "Calamares a la romana", "🦑", "¡Una de calamares!"],
+    [40, "Chipirones fritos", "🦑", "¡Unos chipirones fritos!"],
+    [50, "Anchoa", "🐟", "¡Unas anchoas del Cantábrico!"],
+    [60, "Pulpo a la gallega", "🐙", "¡Pulpo a la gallega, bien de pimentón!"],
+    [70, "Gambas al ajillo", "🦐", "¡Gambas al ajillo, que chisporroteen!"],
+    [100, "Percebes", "🦀", "¡Percebes! ¡Alguien ha cobrado hoy!"],
   ],
   verdura: [
-    [10, "Aceitunas aliñadas", "🫒", "¡Unas aceitunas, de la casa!"],
-    [10, "Pan con tomate", "🍅", "¡Pan con tomate!"],
-    [15, "Pimientos de Padrón", "🫑", "¡Pimientos de Padrón, que unos pican y otros no!"],
-    [20, "Patatas bravas", "🥔", "¡Una de bravas!"],
-    [20, "Ensaladilla rusa", "🥗", "¡Una de ensaladilla!"],
-    [25, "Pincho de tortilla", "🍳", "¡Échame un pincho de tortilla!"],
-    [30, "Patatas alioli", "🧄", "¡Unas patatas alioli!"],
-    [30, "Champiñones al ajillo", "🍄", "¡Champiñones al ajillo, marchando!"],
-    [35, "Berenjenas con miel", "🍆", "¡Berenjenas con miel!"],
-    [40, "Salmorejo", "🍅", "¡Un salmorejo fresquito!"],
-    [45, "Huevos rotos", "🍳", "¡Huevos rotos, que se rompan solos!"],
-    [50, "Pisto manchego", "🥘", "¡Una de pisto!"],
-    [55, "Escalivada", "🫑", "¡Escalivada pa la mesa!"],
-    [60, "Queso manchego", "🧀", "¡Una tabla de manchego!"],
-    [70, "Alcachofas confitadas", "🌿", "¡Alcachofas, oído cocina!"],
-    [80, "Espárragos de Navarra", "🌱", "¡Espárragos de Navarra, de los gordos!"],
+    [10, "Aceitunas", "🫒", "¡Unas aceitunas, de la casa!"],
+    [20, "Gazpacho", "🍅", "¡Un gazpacho fresquito!"],
+    [30, "Patatas bravas", "🥔", "¡Una de bravas!"],
+    [40, "Tortilla de patatas", "🍳", "¡Échame un pincho de tortilla!"],
+    [50, "Pimientos del Padrón", "🫑", "¡Pimientos del Padrón, que unos pican y otros no!"],
+    [60, "Ensaladilla rusa", "🥗", "¡Una de ensaladilla!"],
+    [70, "Berenjenas con miel", "🍆", "¡Berenjenas con miel!"],
+    [100, "Tabla de quesos", "🧀", "¡Una tabla de quesos pa la mesa!"],
   ],
 };
 
@@ -97,9 +74,10 @@ export const CARDS = {};
 let n = 0;
 const add = (c) => { const id = "c" + (n++); CARDS[id] = { id, ...c }; };
 
-for (const t of TYPES) for (const [v, name, em, grito] of TAPAS[t]) add({ k: "tapa", t, v, name, em, grito });
-VINOS.forEach(([name, grito]) => add({ k: "vino", name, em: name === "Sangría" ? "🍹" : name === "Cava" ? "🥂" : "🍷", grito }));
-CAFES.forEach(([name, grito]) => add({ k: "cafe", name, em: "☕", v: 10, grito }));
+const slug = (x) => "g-" + x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+for (const t of TYPES) for (const [v, name, em, grito] of TAPAS[t]) for (let i = 0; i < 2; i++) add({ k: "tapa", t, v, name, em, grito, voz: slug(name) });
+VINOS.forEach(([name, grito]) => add({ k: "vino", name, em: name === "Sangría" ? "🍹" : name === "Cava" ? "🥂" : "🍷", grito, voz: slug(name) }));
+CAFES.forEach(([name, grito]) => add({ k: "cafe", name, em: "☕", v: 10, grito, voz: slug(name) }));
 [-10, -10, -20, -20, -30].forEach((v) => add({ k: "quemado", v, name: `Quemado ${v} €`, em: "🔥" }));
 add({ k: "quemado", v: 0, cero: true, name: "Quemado entero", em: "🔥" });
 BANYOS.forEach((name) => add({ k: "banyo", name, em: "🚽" }));
