@@ -2,7 +2,7 @@
 //  · Muestras: los efectos de Garabatrola (../audio/sfx), que son de casa.
 //  · Sintetizados con Web Audio: corcho, cisterna, caja registradora, matasuegras, chisporroteo,
 //    cucharilla en la taza y el «fiuuu» del cambio de sentido.
-//  · Música: rumba flamenca propia (tools/musica.py) y murmullo de bar, en bucle sin corte.
+//  · Música: rumba flamenca propia (tools/rumba.py) y murmullo de bar (tools/murmullo.py), en bucle sin corte.
 const BASE = "../audio/";
 const SAMPLES = {
   pop: ["pop-1", "pop-2"], tic: ["tic-1", "tic-2"], entrega: ["entrega"], fanfarria: ["fanfarria"],
@@ -125,7 +125,7 @@ const SYNTH = {
 };
 
 /* ---------- Música y ambiente (bucles sin corte con Web Audio) ---------- */
-// Rumba flamenca y murmullo de bar sintetizados en tools/musica.py.
+// Rumba flamenca (tools/rumba.py, banco FluidR3) y murmullo de bar (tools/murmullo.py).
 const TRACKS = { sala: "audio/rumba-sala.mp3", bar: "audio/rumba-bar.mp3", murmullo: "audio/murmullo.mp3" };
 const loopBuf = {}, loopLoad = {};
 function loadLoop(k) {
@@ -181,7 +181,9 @@ export const Sound = {
     scene = name;
     if (!ctx) return;
     const m = { menu: "sala", sala: "sala", bar: "bar", fin: "bar" }[name] || null;
-    lanes.amb.vol = name === "bar" ? 0.24 : name === "sala" ? 0.13 : name === "fin" ? 0.18 : 0;
+    // La música, de fondo y sin molestar; el bar, que se oiga.
+    lanes.music.vol = { menu: 0.3, sala: 0.24, bar: 0.2, fin: 0.26 }[name] ?? 0.2;
+    lanes.amb.vol = { sala: 0.2, bar: 0.36, fin: 0.28 }[name] ?? 0;
     playLoop("music", m);
     playLoop("amb", lanes.amb.vol ? "murmullo" : null);
   },
