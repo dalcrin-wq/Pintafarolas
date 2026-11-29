@@ -825,7 +825,7 @@ setInterval(async () => {
     const t = await (await fetch(`js/version.js?t=${Date.now()}`, { cache: "no-store" })).text();
     const v = /VERSION\s*=\s*"([^"]+)"/.exec(t)?.[1];
     if (v && v !== VERSION) {
-      await Promise.all(["index.html", "play.html", "css/style.css", "js/host.js", "js/player.js", "js/rules.js", "js/cards.js", "js/cardview.js", "js/paco.js", "js/sound.js", "js/voz.js", "js/version.js"]
+      await Promise.all(["index.html", "play.html", "css/style.css", "js/host.js", "js/player.js", "js/rules.js", "js/cards.js", "js/cardview.js", "js/paco.js", "js/sound.js", "js/voz.js", "js/art.js", "js/version.js"]
         .map((f) => fetch(f, { cache: "reload" }).catch(() => {})));
       location.reload();
     }

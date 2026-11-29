@@ -163,7 +163,7 @@ html:not(.ligero) .mc { animation: bob 5s ease-in-out infinite; }
 .kard.k-vino { --c: #2a9d8f; --soft: #cdebe6; }
 .kard.k-cafe { --c: #6b4a2f; --soft: #ead9c6; }
 .kard.k-quemado, .kard.k-banyo, .kard.k-cumple, .kard.k-premium, .kard.k-sentido, .kard.k-propina, .kard.k-medias, .kard.k-pachas {
-  --c: #d9a441; --soft: #3a332b; background: #24201c; color: #f4ead6;
+  --c: #d9a441; --soft: #efe2c4; background: #24201c; color: #f4ead6;
 }
 .kard-top { display: flex; justify-content: space-between; align-items: center; background: var(--c); color: #fff; padding: .25em .45em; font-weight: 900; }
 .kard-type { font-size: .8em; text-transform: uppercase; letter-spacing: .06em; }
@@ -171,6 +171,8 @@ html:not(.ligero) .mc { animation: bob 5s ease-in-out infinite; }
 .kard-price i { font-style: normal; font-size: .7em; }
 .k-quemado .kard-price, .k-banyo .kard-price, .k-cumple .kard-price { color: #24201c; }
 .kard-art { flex: 1; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, var(--soft) 0 52%, transparent 53%), repeating-linear-gradient(45deg, transparent 0 8px, rgba(0, 0, 0, .04) 8px 9px); }
+.kard-art svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.kard-art:has(svg) { padding: 2% 4% 0; background: radial-gradient(circle at 50% 55%, var(--soft) 0 60%, transparent 61%); }
 .kard-art .em { font-size: calc(var(--w) * .42); line-height: 1; filter: drop-shadow(0 5px 3px rgba(22, 32, 68, .3)); }
 .kard-name { padding: .3em .45em .5em; font-weight: 900; line-height: 1.1; min-height: 2.6em; }
 .kard-rule { padding: 0 .55em .6em; font-size: .78em; line-height: 1.25; opacity: .9; }
@@ -363,7 +365,9 @@ body.player .btn.big { font-size: 23px; padding: 16px 22px; }
 .hcard { border: 0; padding: 0; background: none; cursor: pointer; transition: transform .15s, filter .15s; }
 .hcard .kard { --w: 100%; width: 100%; height: auto; aspect-ratio: 5 / 7; font-size: 11px; }
 @media (min-width: 420px) { .hcard .kard { font-size: 12.5px; } }
-.hcard .kard-art .em { font-size: 44px; }
+.hcard .kard-art svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.kard-art:has(svg) { padding: 2% 4% 0; background: radial-gradient(circle at 50% 55%, var(--soft) 0 60%, transparent 61%); }
+.kard-art .em { font-size: 44px; }
 .hcard.ok .kard { box-shadow: 0 0 0 4px var(--mustard), var(--shadow-s); }
 .hcard.ok { animation: wiggle 2.4s ease-in-out infinite; }
 .hcard.no { filter: grayscale(.75) brightness(.92); opacity: .7; }
@@ -379,7 +383,9 @@ body.player .btn.big { font-size: 23px; padding: 16px 22px; }
 @keyframes up { from { transform: translateY(60px); opacity: 0; } }
 .sheet-card { align-self: center; }
 .sheet-card .kard { --w: 210px; font-size: 18px; }
-.sheet-card .kard-art .em { font-size: 86px; }
+.sheet-card .kard-art svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.kard-art:has(svg) { padding: 2% 4% 0; background: radial-gradient(circle at 50% 55%, var(--soft) 0 60%, transparent 61%); }
+.kard-art .em { font-size: 86px; }
 .sheet-btns { display: flex; flex-direction: column; gap: 10px; }
 .sheet-btns .muted { margin: 4px 0 0; text-align: center; font-weight: 700; }
 .why { margin: 0; background: #fff; border-radius: 14px; padding: 10px 14px; font-weight: 800; text-align: center; color: var(--wine); }
