@@ -6,7 +6,6 @@ import { CARDS, TYPES, TYPE_INFO } from "./cards.js";
 import { cardHTML, backHTML } from "./cardview.js";
 import { Sound } from "./sound.js";
 import { line } from "./paco.js";
-import { Voz } from "./voz.js";
 import { VERSION } from "./version.js";
 import { $, $$, esc, randCode, avatarHTML, sortedPlayers, sleep } from "./util.js";
 
@@ -62,7 +61,6 @@ function applySound() {
   Sound.setEnabled(settings.sound);
   Sound.setMusic(settings.music && settings.sound);
   Sound.setAmbient(settings.ambiente);
-  Voz.setEnabled(settings.voz);
   const b = $("#mute");
   if (b) { b.textContent = settings.sound ? "🔊" : "🔇"; b.classList.toggle("off", !settings.sound); }
 }
@@ -93,12 +91,11 @@ function paco(key, vars, { hold = 6500, shout = false } = {}) {
   pacoTimer = setTimeout(() => b.parentElement.classList.remove("talk"), hold);
 }
 
-/** Paco canta la comanda a la cocina (con voz) y, a veces, luego suelta su comentario. */
+/** Paco apunta la comanda en su bocadillo (sin voz) y, a veces, luego suelta su comentario. */
 let followTimer = null;
 function comanda(text, code, follow, vars, chance = 0.45) {
   clearTimeout(followTimer);
   paco(text, null, { shout: true, hold: 3200 });
-  Voz.shout(text, code);
   if (follow && Math.random() < chance) followTimer = setTimeout(() => paco(follow, vars), 2600);
 }
 const SHOUT = {
@@ -181,7 +178,6 @@ function showSettings() {
       ${row("sound", "Sonido", settings.sound)}
       ${row("music", "Rumba de fondo", settings.music)}
       ${row("ambiente", "Murmullo del bar", settings.ambiente)}
-      ${row("voz", "Paco canta las comandas", settings.voz)}
       ${row("ligero", "Modo ligero (para teles lentas)", esLigero())}
       <button class="btn" id="back">Volver</button>
     </section>`, "s-settings");
@@ -825,7 +821,7 @@ setInterval(async () => {
     const t = await (await fetch(`js/version.js?t=${Date.now()}`, { cache: "no-store" })).text();
     const v = /VERSION\s*=\s*"([^"]+)"/.exec(t)?.[1];
     if (v && v !== VERSION) {
-      await Promise.all(["index.html", "play.html", "css/style.css", "js/host.js", "js/player.js", "js/rules.js", "js/cards.js", "js/cardview.js", "js/paco.js", "js/sound.js", "js/voz.js", "js/art.js", "js/version.js"]
+      await Promise.all(["index.html", "play.html", "css/style.css", "js/host.js", "js/player.js", "js/rules.js", "js/cards.js", "js/cardview.js", "js/paco.js", "js/sound.js", "js/art.js", "js/version.js"]
         .map((f) => fetch(f, { cache: "reload" }).catch(() => {})));
       location.reload();
     }

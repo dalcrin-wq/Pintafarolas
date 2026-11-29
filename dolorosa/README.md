@@ -16,8 +16,8 @@ la tele es la mesa del bar (`index.html`) y cada móvil es tu mano de cartas (`p
 ## Técnica
 - Comparte el proyecto Firebase de Garabatrola (`rooms/{código}` con `game: "dolorosa"`).
 - La tele es el árbitro: los móviles escriben su petición en `intents/{uid}` y la tele aplica `js/rules.js` y publica la partida en `g`.
-- Carta de bar español de toda la vida (bravas, chipirones, callos, chocos, pulpo a la gallega, rabo de toro…). Cada carta lleva su «grito» y Paco lo canta al jugarla.
-- Voz de Paco (`js/voz.js`): grabaciones en `audio/voz/<código>.mp3` si existen (códigos de `audio/voz/guion.tsv`: `g-patatas-bravas`, `s-propina`…); si no, la voz en español del navegador.
+- Carta de bar español de toda la vida (bravas, chipirones, callos, chocos, pulpo a la gallega, rabo de toro…). Cada carta lleva su «grito» y Paco lo escribe en su bocadillo al jugarla.
+- Paco no habla: sus comandas y comentarios salen solo en el bocadillo de la tele.
 - Música propia: `python3 tools/rumba.py` compone una rumba flamenca en MIDI (guitarra española con rasgueo y golpes, falseta en frigio de Mi, castañuelas con carretillas, cajón, palmas y bajo) y la toca con el banco de sonidos FluidR3 (licencia MIT). Muy bajita en la partida.
 - Ambiente: `python3 tools/murmullo.py` sienta a once mesas a charlar en castellano (voces espeak-ng/MBROLA), lejos y con eco, más vasos y platos. Todo suena en bucle sin corte con Web Audio.
 - Efectos de Garabatrola (`../audio/sfx`) y otros sintetizados (corcho, cisterna, caja registradora, campana del bote…).
