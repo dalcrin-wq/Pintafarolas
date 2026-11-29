@@ -29,7 +29,7 @@ page.on("request", (req) => {
 });
 await page.goto("http://ld.test/Pintafarolas/dolorosa/harness.html", { waitUntil: "load" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const hostF = () => page.frames().find((f) => f.url().includes("t-host"));
+const hostF = () => page.frames().find((f) => f.url().includes("demo-host"));
 const phoneF = (i) => page.frames().find((f) => f.url().includes(`uid=P${i}&`));
 let shot = 0;
 const snap = async (name) => page.screenshot({ path: `${OUT}/${name}.png` });

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="only light">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Dolorosa · Partida de demostración</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    #host { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+    #phones { position: fixed; left: -5000px; top: 0; }
+    .ph { width: 390px; height: 844px; border: 0; }
+  </style>
+</head>
+<body>
+  <!-- Una partida entera jugada sola: la tele de verdad y cuatro móviles invisibles con jugadores automáticos.
+       Sin internet ni Firebase: todo va en memoria (test/fakedb.js). Para el sonido, haz clic una vez en la pantalla.
+       ?n=3..6 jugadores · ?vel=0.5..3 velocidad -->
+  <iframe id="host" src="demo-host.html?uid=HOST"></iframe>
+  <div id="phones"></div>
+  <script>
+  const P = new URLSearchParams(location.search);
+  const N = Math.min(6, Math.max(3, Number(P.get("n")) || 4));
+  const VEL = Math.min(3, Math.max(0.5, Number(P.get("vel")) || 1));
+  const NAMES = ["Diego", "Laura", "Pau", "Marta", "Jordi", "Rosa"];
+  const host = document.getElementById("host");
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms / VEL));
+  const hdoc = () => host.contentDocument;
+  const phones = [];
+  const pdoc = (i) => phones[i]?.contentDocument;
+  async function waitFor(fn, ms = 20000) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < ms) { try { const v = fn(); if (v) return v; } catch {} await new Promise((r) => setTimeout(r, 150)); }
+    throw new Error("demo: tiempo agotado");
+  }
+
+  // Caras dibujadas a lo rápido, cada una con su gracia.
+  function face(i) {
+    const c = document.createElement("canvas"); c.width = c.height = 240;
+    const g = c.getContext("2d");
+    const skin = ["#f1c9a5", "#e8b48a", "#c98d64", "#f1d0b5", "#8d5a3b", "#e0ac80"][i % 6];
+    const hair = ["#3a2a1e", "#c0632b", "#1d1d1f", "#e3c06a", "#2a221c", "#7a4a2a"][i % 6];
+    g.fillStyle = "#fff"; g.fillRect(0, 0, 240, 240);
+    g.lineWidth = 7; g.strokeStyle = "#2a221c"; g.lineCap = "round";
+    g.fillStyle = skin; g.beginPath(); g.ellipse(120, 132, 72, 84, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = hair; g.beginPath();
+    if (i % 3 === 0) { g.ellipse(120, 62, 76, 34, 0, Math.PI, 0); }
+    else if (i % 3 === 1) { g.ellipse(120, 70, 80, 46, 0, Math.PI * 1.05, -0.05); g.rect(42, 70, 22, 90); g.rect(176, 70, 22, 90); }
+    else { for (let k = 0; k < 7; k++) { g.moveTo(70 + k * 17, 64); g.arc(70 + k * 17, 64, 14, 0, Math.PI * 2); } }
+    g.fill();
+    g.fillStyle = "#2a221c";
+    g.beginPath(); g.arc(94, 124, 8, 0, 7); g.arc(146, 124, 8, 0, 7); g.fill();
+    g.beginPath(); g.lineWidth = 6;
+    if (i % 2) g.arc(120, 160, 26, 0.15 * Math.PI, 0.85 * Math.PI); else { g.moveTo(98, 170); g.lineTo(142, 166); }
+    g.stroke();
+    if (i === 0) { g.lineWidth = 8; g.beginPath(); g.moveTo(92, 150); g.quadraticCurveTo(120, 136, 148, 150); g.stroke(); } // bigote
+    return c.toDataURL("image/jpeg", 0.75);
+  }
+
+  // Lo que hace un jugador automático en su móvil.
+  function bot(d) {
+    const q = (s) => d.querySelector(s), all = (s) => [...d.querySelectorAll(s)];
+    const sh = q(".sheet.card-sheet");
+    if (sh) {
+      const go = all("[data-go]");
+      const b = go[Math.random() < 0.3 ? go.length - 1 : 0] || q("[data-burn]") || q("[data-medias]");
+      if (b) { b.click(); return "go"; }
+      q("[data-close]")?.click(); return "close";
+    }
+    if (q("#discard")) {
+      if (!d.__picked) { d.__picked = 1; all(".hcard").slice(0, Math.floor(Math.random() * 3)).forEach((c) => c.click()); return "pick"; }
+      d.__picked = 0; q("#discard").click(); return "discard";
+    }
+    if (q("#bpass")) {
+      const ok = all(".hcard.ok");
+      if (ok.length && Math.random() < 0.5) { ok[0].click(); return "bill"; }
+      if (Math.random() < 0.6) { q("#bpass").click(); return "bpass"; }
+      return "";
+    }
+    const ask = q("#ask");
+    if (ask && !ask.disabled && (ask.classList.contains("danger") || Math.random() < 0.12)) { ask.click(); return "ask"; }
+    const pass = q("#pass");
+    if (pass && !pass.disabled && Math.random() < 0.3) { pass.click(); return "pass"; }
+    const ok = all(".hcard.ok").filter((c) => !c.querySelector(".k-premium"));
+    if (ok.length && q(".banner.mine")) { ok[Math.floor(Math.random() * ok.length)].click(); return "pick"; }
+    if (q("#again")) return "end";
+    return "";
+  }
+
+  async function run() {
+    await waitFor(() => hdoc()?.querySelector("#play"));
+    await sleep(1500);
+    hdoc().querySelector("#play").click();
+    const code = await waitFor(() => hdoc().querySelector(".room-code span")?.textContent);
+    await sleep(2500);
+    for (let i = 0; i < N; i++) {
+      const f = document.createElement("iframe");
+      f.className = "ph";
+      f.src = `demo-play.html?uid=P${i}&room=${code}`;
+      document.getElementById("phones").appendChild(f);
+      phones.push(f);
+      const name = await waitFor(() => pdoc(i)?.querySelector("#name"));
+      name.value = NAMES[i];
+      pdoc(i).querySelector("#sit").click();
+      await waitFor(() => pdoc(i)?.querySelector("#face"));
+      window.__FAKE.api.update(window.__FAKE.api.ref(null, `rooms/${code}/players/P${i}`), { avatar: face(i) });
+      await sleep(1600);
+    }
+    await sleep(2500);
+    await waitFor(() => { const b = pdoc(0)?.querySelector("#start"); return b && !b.disabled && b; }).then((b) => b.click());
+    // A jugar: cada jugador mira su móvil por turnos, sin prisas, para que se pueda seguir.
+    let endAt = 0;
+    for (;;) {
+      for (let i = 0; i < N; i++) {
+        let r = "";
+        try { r = bot(pdoc(i)); } catch {}
+        if (r === "end" && !endAt) endAt = Date.now();
+        if (r && r !== "end") await sleep(r === "pick" ? 900 : 500);
+      }
+      // Al acabar, otra ruta de bares al rato.
+      if (endAt && Date.now() - endAt > 15000 / VEL) {
+        endAt = 0;
+        pdoc(0)?.querySelector("#again")?.click();
+      }
+      await sleep(1100);
+    }
+  }
+  run();
+  </script>
+</body>
+</html>

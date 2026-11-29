@@ -1,8 +1,8 @@
-# Crea las páginas de prueba (t-host.html, t-play.html, harness.html) con el Firebase falso.
+# Crea las páginas con el Firebase falso: demo-host.html y demo-play.html (para demo.html y las pruebas) y harness.html.
 import re, pathlib
 d = pathlib.Path(__file__).resolve().parent.parent
 im = '<script type="importmap">{"imports":{"./js/firebase.js":"./test/fakedb.js"}}</script>\n'
-for src, dst in [("index.html", "t-host.html"), ("play.html", "t-play.html")]:
+for src, dst in [("index.html", "demo-host.html"), ("play.html", "demo-play.html")]:
     s = (d / src).read_text()
     s = s.replace('<link rel="stylesheet"', im + '  <link rel="stylesheet"', 1)
     (d / dst).write_text(s)
@@ -12,7 +12,7 @@ body{margin:0;background:#222;width:1920px;height:1080px;overflow:hidden;font-fa
 .ph{position:absolute;width:390px;height:844px;border:0;transform-origin:0 0;transform:scale(.6);border-radius:20px;background:#fff}
 .lab{position:absolute;color:#ccc;font-size:14px}
 </style></head><body>
-<iframe id="host" src="t-host.html?uid=HOST"></iframe>
+<iframe id="host" src="demo-host.html?uid=HOST"></iframe>
 <div id="phones"></div>
 <script>
 const P = new URLSearchParams(location.search);
@@ -24,7 +24,7 @@ window.addPhones = (n, room) => {
     f.className = 'ph'; f.id = 'p' + i;
     const col = i % 2, row = Math.floor(i / 2);
     f.style.left = (1420 + col * 245) + 'px'; f.style.top = (row * 520 + 20) + 'px';
-    f.src = 't-play.html?uid=P' + i + '&room=' + room;
+    f.src = 'demo-play.html?uid=P' + i + '&room=' + room;
     box.appendChild(f);
   }
 };

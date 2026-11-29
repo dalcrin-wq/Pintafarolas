@@ -60,3 +60,6 @@ export function onValue(r, cb) {
 export const onDisconnect = () => ({ set() {} });
 const myUid = new URLSearchParams(location.search).get("uid") || ("u" + (++S.uidN));
 export async function login() { return { uid: myUid }; }
+
+// Para la demo: acceso directo al árbol falso desde la página de arriba.
+S.api = { set, update, get, ref };

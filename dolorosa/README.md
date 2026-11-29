@@ -23,6 +23,11 @@ la tele es la mesa del bar (`index.html`) y cada móvil es tu mano de cartas (`p
 - Efectos de Garabatrola (`../audio/sfx`) y otros sintetizados (corcho, cisterna, caja registradora, campana del bote…).
 - Modo ligero (`?ligero=1`), sin modo oscuro automático, QR negro sobre blanco, versión en el menú y actualización sola.
 
+## Partida de demostración
+- `demo.html`: una partida entera que se juega sola en la tele (cuatro jugadores automáticos invisibles, sin Firebase). Clic en la pantalla para el sonido. `?n=3..6` jugadores, `?vel=0.5..3` velocidad. Al acabar, empieza otra.
+- `demo-host.html` y `demo-play.html` se generan con `python3 test/make.py` (tras tocar `index.html` o `play.html`).
+
 ## Pruebas
 - `node test/sim.mjs`: 4000 partidas al azar contra el motor de reglas.
-- `python3 test/make.py && node test/bots.mjs 4 420 /tmp/ld`: partida entera en Chrome con bots y Firebase falso (capturas y fotogramas).
+- `python3 test/make.py && node test/bots.mjs 4 420 /tmp/ld`: igual que la demo, pero con capturas de los móviles.
+- `node test/demo-video.mjs /tmp/demo 300`: graba la demo: partida entera en Chrome con bots y Firebase falso (capturas y fotogramas).
