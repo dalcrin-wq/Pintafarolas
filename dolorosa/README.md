@@ -6,7 +6,7 @@ la tele es la mesa del bar (`index.html`) y cada móvil es tu mano de cartas (`p
 ## Reglas (las de La Cuenta)
 - Cada ronda es un bar. En tu turno juegas una carta; durante el bar no se roba.
 - Tapas en tres columnas (carne, pescado, verdura): cada tapa vale igual o más que la última de su columna. Las del original: 8 platos por tipo (10 a 70 € y uno de 100 €), dos cartas de cada.
-- Vino siempre; de 5 en 5, cada botella del grupo cuesta 10, 20, 30, 40, 50 €.
+- Vino siempre; de 4 en 4, y el grupo vale 30, 60, 120 o 240 € según lleve 1, 2, 3 o 4 botellas.
 - Café: con las tres columnas empezadas; después solo café o baño.
 - Quemado (cierra columna y resta), Premium (dobla), Cambio de sentido, Baño (no estás si piden la cuenta), Cumple (+40 €, puedes pasar, no pagas).
 - Pedir la cuenta: obligado si no puedes jugar (y tiras la mano); voluntario cuando se han jugado tantas cartas como jugadores (+1 carta para siempre, hasta +2 como la ficha de doble cara, y descartas las que quieras).

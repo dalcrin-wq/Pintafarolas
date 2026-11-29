@@ -155,7 +155,7 @@ function showRules() {
     <h2>Cómo se juega</h2>
     <p>Cada ronda es un bar. En tu turno juegas <b>una</b> carta. No se roba durante el bar.</p>
     <p><b>Tapas</b>: carne, pescado y verdura van a su columna y cada una vale igual o más que la última.</p>
-    <p><b>Vino</b>: siempre se puede. De 5 en 5, cada botella cuesta más (10, 20, 30, 40, 50 €).</p>
+    <p><b>Vino</b>: siempre se puede. Van de 4 en 4 y el grupo dobla con cada botella: 30, 60, 120, 240 €.</p>
     <p><b>Café</b>: con las tres columnas empezadas. Luego ya solo café o baño.</p>
     <p><b>Pedir la cuenta</b>: si no puedes jugar, obligado (y tiras tu mano). Si ya se han jugado tantas cartas como jugadores, puedes pedirla tú: pagas, pero ganas una carta más para siempre y descartas las que quieras.</p>
     <p><b>Baño</b>: te vas hasta tu turno; si piden la cuenta, no estabas. <b>Cumple</b>: +40 €, puedes pasar y no pagas. <b>Quemado</b>: cierra una columna y resta. <b>Premium</b>: dobla la carta que acompaña. <b>Cambio de sentido</b>: la ronda va al revés.</p>

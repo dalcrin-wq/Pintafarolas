@@ -160,7 +160,7 @@ function showHowto() {
       <div class="howto-grid">
         <div class="hw"><b>1</b><p>Cada ronda es un bar. En tu turno pides <em>una</em> carta de tu móvil. Durante el bar no se roba: lo que tienes es lo que hay.</p></div>
         <div class="hw"><b>2</b><p><span class="tc carne">Carne</span>, <span class="tc pescado">pescado</span> y <span class="tc verdura">verdura</span> van en su columna, y cada tapa nueva vale <em>igual o más</em> que la anterior.</p></div>
-        <div class="hw"><b>3</b><p>El <span class="tc vino">vino</span> siempre entra. De cinco en cinco botellas, cada una cuesta más: 10, 20, 30, 40, 50 €.</p></div>
+        <div class="hw"><b>3</b><p>El <span class="tc vino">vino</span> siempre entra. Las botellas van de 4 en 4 y cada una dobla el grupo: 30, 60, 120, 240 €.</p></div>
         <div class="hw"><b>4</b><p>Si no puedes pedir nada, <em>pides la cuenta y pagas</em>. Si ya se han jugado tantas cartas como sois, también puedes pedirla tú… y ganas una carta extra para siempre.</p></div>
         <div class="hw"><b>5</b><p>Especiales: baño, cumple, café, plato quemado, premium, cambio de sentido. Y con la cuenta pedida: propina, a medias, a pachas.</p></div>
         <div class="hw"><b>6</b><p>Cuando alguien se queda sin ahorros, se acaba la ruta. Gana quien más dinero conserve.</p></div>
@@ -483,10 +483,11 @@ function drawTable() {
     const sub = R.billLines(G).lines.filter((l) => l.t === t).reduce((s, l) => s + l.amount, 0);
     col.querySelector(".col-sub").textContent = n ? `${sub} €` : "";
   }
-  // Vinos de 5 en 5
+  // Vinos de 4 en 4: cada botella enseña lo que vale ya el grupo (30, 60, 120, 240)
   const groups = [];
-  T.wine.forEach((x, i) => { (groups[Math.floor(i / 5)] ||= []).push({ ...x, price: R.wineCost(i) * (x.p ? 2 : 1) }); });
-  $("#wine").innerHTML = groups.length ? groups.map((g) => `<div class="wg"><div class="wg-bottles">${g.map((x) => `<div class="bottle ${x.p ? "prem" : ""}" data-id="${x.id}"><span>🍾</span><b>${x.price}</b></div>`).join("")}</div><small>${g.reduce((s, x) => s + x.price, 0)} €</small></div>`).join("")
+  T.wine.forEach((x, i) => { (groups[Math.floor(i / R.WINE_GROUP)] ||= []).push({ ...x, add: R.wineCost(i) * (x.p ? 2 : 1) }); });
+  groups.forEach((g) => { let acc = 0; g.forEach((x) => { acc += x.add; x.price = acc; }); });
+  $("#wine").innerHTML = groups.length ? groups.map((g) => `<div class="wg"><div class="wg-bottles">${g.map((x) => `<div class="bottle ${x.p ? "prem" : ""}" data-id="${x.id}"><span>🍾</span><b>${x.price}</b></div>`).join("")}</div><small>${g.at(-1).price} €</small></div>`).join("")
     : `<p class="muted">Ni una botella. Esta mesa es muy sana.</p>`;
   // Extras
   const ex = [];
@@ -587,7 +588,7 @@ function animateNew() {
     case "vino":
       fly(from, find(e.id));
       Sound.play("corcho");
-      comanda(c.grito + (e.premium ? ` ${SHOUT.premium}` : ""), e.premium ? null : c.voz, (e.n - 1) % 5 === 4 ? "vinoCaro" : "vino", { n }, (e.n - 1) % 5 === 4 ? 1 : 0.4);
+      comanda(c.grito + (e.premium ? ` ${SHOUT.premium}` : ""), e.premium ? null : c.voz, (e.n - 1) % R.WINE_GROUP === R.WINE_GROUP - 1 ? "vinoCaro" : "vino", { n }, (e.n - 1) % R.WINE_GROUP === R.WINE_GROUP - 1 ? 1 : 0.4);
       break;
     case "cafe":
       fly(from, find(e.id));

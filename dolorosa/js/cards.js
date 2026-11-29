@@ -57,7 +57,7 @@ const BANYOS = ["Voy un momento al baño", "¿Dónde está el servicio?", "Ahora
   "Voy a fumar (no fumo)", "Lavo las manos y vuelvo"];
 
 export const SPECIAL = {
-  vino:    { label: "Vino",            em: "🍷", color: "#2a9d8f", text: "Siempre se puede pedir. Cada botella del grupo cuesta más: 10, 20, 30, 40 y 50 €." },
+  vino:    { label: "Vino",            em: "🍷", color: "#2a9d8f", text: "Siempre se puede pedir. Las botellas van de 4 en 4 y el grupo dobla: 30, 60, 120, 240 €." },
   cafe:    { label: "Café",            em: "☕", color: "#6b4a2f", text: "Solo si hay carne, pescado y verdura en la mesa. Después ya solo se pide café o se va uno al baño." , v: 10 },
   quemado: { label: "Plato quemado",   em: "🔥", color: "#1d1d1f", text: "Ponlo sobre una columna: la cierra y resta su valor." },
   banyo:   { label: "Al baño",         em: "🚽", color: "#1d1d1f", text: "Te vas hasta tu próximo turno. Si piden la cuenta, tú no estabas." },

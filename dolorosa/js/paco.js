@@ -39,12 +39,12 @@ const L = {
   ],
   vino: [
     "Otra botella. {n} está hidratando a la mesa.",
-    "Vino para {n}. Cada botella del grupo sale más cara: es la ley del bar.",
+    "Vino para {n}. Cada botella dobla lo que vale el grupo: es la ley del bar.",
     "{n} pide vino. Esto ya no es cenar, es una inversión.",
     "Marchando botella. Que no se diga que {n} es de agua.",
   ],
   vinoCaro: [
-    "Quinta botella del grupo: esa vale 50. {n}, eres un mecenas.",
+    "Cuarta botella: el grupo ya vale 240 €. {n}, eres un mecenas.",
     "{n} remata el grupo de vinos. El sumiller llora de emoción.",
   ],
   cafe: [

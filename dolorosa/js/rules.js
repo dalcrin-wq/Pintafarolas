@@ -4,7 +4,7 @@
 // Resumen de reglas (las de «La Cuenta»):
 //  · Cada ronda es un bar. En tu turno juegas UNA carta; no se roba durante la ronda.
 //  · Tapas: tres columnas (carne, pescado, verdura). Una tapa nueva vale igual o más que la última de su columna.
-//  · Vino: siempre. Se agrupa de 5 en 5; dentro del grupo cada botella cuesta 10, 20, 30, 40, 50 €.
+//  · Vino: siempre. Se agrupa de 4 en 4 y el grupo vale 30, 60, 120 o 240 € según lleve 1, 2, 3 o 4 botellas.
 //  · Café: solo con las tres columnas empezadas. Después solo café o baño (y lo de después de la cuenta).
 //  · Quemado: cierra una columna y resta su valor (o la deja a cero). Premium: dobla la carta que acompaña.
 //  · Baño: te vas hasta tu próximo turno: nadie te elige, no pagas, no juegas.
@@ -152,7 +152,10 @@ export const splitTargets = (G) => G.order.filter((u) => u !== G.bill.asker && !
 
 /* ---------------- La cuenta en euros ---------------- */
 
-export const wineCost = (i) => ((i % 5) + 1) * 10;
+export const WINE_GROUP = 4;
+export const WINE_TOTALS = [30, 60, 120, 240];
+/** Lo que añade la botella i-ésima (el grupo dobla: 30 → 60 → 120 → 240). */
+export const wineCost = (i) => { const p = i % WINE_GROUP; return WINE_TOTALS[p] - (p ? WINE_TOTALS[p - 1] : 0); };
 
 /** Líneas del ticket y total. */
 export function billLines(G) {
@@ -176,7 +179,12 @@ export function billLines(G) {
       }
     }
   }
-  T.wine.forEach((x, i) => lines.push({ kind: "vino", id: x.id, label: C(x.id).name + (x.p ? " (premium)" : ""), amount: wineCost(i) * (x.p ? 2 : 1) }));
+  for (let g = 0; g * WINE_GROUP < T.wine.length; g++) {
+    const grp = T.wine.slice(g * WINE_GROUP, (g + 1) * WINE_GROUP);
+    const amount = grp.reduce((s, x, j) => s + wineCost(j) * (x.p ? 2 : 1), 0);
+    const prem = grp.filter((x) => x.p).length;
+    lines.push({ kind: "vino", id: grp[0].id, label: `Vino, ${grp.length} botella${grp.length > 1 ? "s" : ""}${prem ? " (con premium)" : ""}`, amount });
+  }
   T.cafes.forEach((id) => lines.push({ kind: "cafe", id, label: C(id).name, amount: C(id).v }));
   T.cakes.forEach((x) => lines.push({ kind: "cumple", id: x.id, uid: x.uid, label: "Tarta de cumpleaños", amount: 40 }));
   const tip = cheapestTapa(G);
