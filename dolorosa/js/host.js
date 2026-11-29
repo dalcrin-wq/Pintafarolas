@@ -6,6 +6,7 @@ import { CARDS, TYPES, TYPE_INFO } from "./cards.js";
 import { cardHTML, backHTML } from "./cardview.js";
 import { Sound } from "./sound.js";
 import { line } from "./paco.js";
+import { Voz } from "./voz.js";
 import { VERSION } from "./version.js";
 import { $, $$, esc, randCode, avatarHTML, sortedPlayers, sleep } from "./util.js";
 
@@ -27,7 +28,7 @@ let ticketDoneFor = 0, pendingDiscard = null, phaseSince = Date.now(), turnSince
 let settings = loadSettings();
 
 function loadSettings() {
-  try { return { sound: true, music: true, ...JSON.parse(localStorage.getItem("ld_settings") || "{}") }; } catch { return { sound: true, music: true }; }
+  try { return { sound: true, music: true, voz: true, ambiente: true, ...JSON.parse(localStorage.getItem("ld_settings") || "{}") }; } catch { return { sound: true, music: true, voz: true, ambiente: true }; }
 }
 function saveSettings() { try { localStorage.setItem("ld_settings", JSON.stringify(settings)); } catch {} }
 
@@ -60,6 +61,8 @@ document.addEventListener("pointerdown", unlock);
 function applySound() {
   Sound.setEnabled(settings.sound);
   Sound.setMusic(settings.music && settings.sound);
+  Sound.setAmbient(settings.ambiente);
+  Voz.setEnabled(settings.voz);
   const b = $("#mute");
   if (b) { b.textContent = settings.sound ? "🔊" : "🔇"; b.classList.toggle("off", !settings.sound); }
 }
@@ -79,15 +82,37 @@ document.addEventListener("click", (e) => { const b = e.target.closest("button")
 /* ---------------- Paco ---------------- */
 
 let pacoTimer = null;
-function paco(key, vars, { hold = 6500 } = {}) {
+function paco(key, vars, { hold = 6500, shout = false } = {}) {
   const txt = typeof key === "string" && !vars && key.includes(" ") ? key : line(key, vars);
   const b = $("#bubble");
   if (!b || !txt) return;
   b.textContent = txt;
+  b.classList.toggle("shout", shout);
   b.parentElement.classList.remove("talk"); void b.offsetWidth; b.parentElement.classList.add("talk");
   clearTimeout(pacoTimer);
   pacoTimer = setTimeout(() => b.parentElement.classList.remove("talk"), hold);
 }
+
+/** Paco canta la comanda a la cocina (con voz) y, a veces, luego suelta su comentario. */
+let followTimer = null;
+function comanda(text, code, follow, vars, chance = 0.45) {
+  clearTimeout(followTimer);
+  paco(text, null, { shout: true, hold: 3200 });
+  Voz.shout(text, code);
+  if (follow && Math.random() < chance) followTimer = setTimeout(() => paco(follow, vars), 2600);
+}
+const SHOUT = {
+  premium: "¡Y que sea de la buena!",
+  quemado: "¡Se nos ha quemado! ¡Invita la casa!",
+  banyo: "¡El baño, al fondo a la derecha!",
+  cumple: "¡Cumpleaños feliz! ¡Tarta pa la mesa!",
+  sentido: "¡Cambio de sentido!",
+  cuenta: "¡La cuenta pa la mesa!",
+  propina: "¡Boteeee!",
+  medias: "¡A medias!",
+  pachas: "¡A pachas, a pachas!",
+  bar: "¡Pasen, pasen, que hay sitio!",
+};
 
 /* ---------------- Menú ---------------- */
 
@@ -104,6 +129,7 @@ function shell(inner, cls = "") {
 
 function showMenu() {
   view = "menu";
+  Sound.scene("menu");
   shell(`
     <section class="menu">
       <div class="menu-sign">
@@ -153,7 +179,9 @@ function showSettings() {
     <section class="settings-page">
       <h2 class="title">Ajustes</h2>
       ${row("sound", "Sonido", settings.sound)}
-      ${row("music", "Música de fondo", settings.music)}
+      ${row("music", "Rumba de fondo", settings.music)}
+      ${row("ambiente", "Murmullo del bar", settings.ambiente)}
+      ${row("voz", "Paco canta las comandas", settings.voz)}
       ${row("ligero", "Modo ligero (para teles lentas)", esLigero())}
       <button class="btn" id="back">Volver</button>
     </section>`, "s-settings");
@@ -234,6 +262,7 @@ function onState() {
 
 function renderLobby() {
   view = "lobby";
+  Sound.scene("sala");
   const url = joinURL();
   shell(`
     <section class="lobby">
@@ -286,7 +315,7 @@ async function startGame(again = false) {
   view = "";
   await update(roomRef, { phase: "game", g: JSON.stringify(G) });
   Sound.play("fanfarria");
-  setTimeout(() => paco("bar", { b: G.bar }), 900);
+  setTimeout(() => comanda(SHOUT.bar, "s-bar", "bar", { b: G.bar }, 1), 900);
 }
 // Al empezar, lo que hubiera pendiente en los buzones ya no vale.
 function ackFromIntents() {
@@ -405,6 +434,7 @@ function autoMove(u) {
 function renderGame() {
   if (G.phase === "end" && ticketDoneFor === G.result?.round) return renderEnd();
   view = "game";
+  Sound.scene("bar");
   shell(`
     <div class="wall"></div><div class="table-top"></div>
     <header class="g-head">
@@ -550,58 +580,58 @@ function animateNew() {
       const el = find(e.id)?.closest(".slot") || find(e.id);
       fly(from, el);
       Sound.play("carta");
-      if (e.premium) { Sound.play("fanfarria", { at: 0.4, vol: 0.5 }); paco("premium", { n }); }
-      else paco(c.v >= 60 ? "tapaCara" : c.v <= 10 ? "tapaBarata" : "tapa", { n, d: c.name });
+      if (e.premium) { Sound.play("fanfarria", { at: 0.4, vol: 0.5 }); comanda(`${c.grito} ${SHOUT.premium}`, null, "premium", { n }, 0.6); }
+      else comanda(c.grito, `g-${e.id}`, c.v >= 60 ? "tapaCara" : c.v <= 10 ? "tapaBarata" : "tapa", { n, d: c.name });
       break;
     }
     case "vino":
       fly(from, find(e.id));
       Sound.play("corcho");
-      paco((e.n - 1) % 5 === 4 ? "vinoCaro" : "vino", { n });
+      comanda(c.grito + (e.premium ? ` ${SHOUT.premium}` : ""), e.premium ? null : `g-${e.id}`, (e.n - 1) % 5 === 4 ? "vinoCaro" : "vino", { n }, (e.n - 1) % 5 === 4 ? 1 : 0.4);
       break;
     case "cafe":
       fly(from, find(e.id));
       Sound.play("cucharilla");
-      paco(e.n > 1 ? "cafeMas" : "cafe", { n });
+      comanda(c.grito, `g-${e.id}`, e.n > 1 ? "cafeMas" : "cafe", { n }, e.n > 1 ? 0.4 : 0.9);
       break;
     case "quemado": {
       const el = find(e.id)?.closest(".slot");
       fly(from, el);
       Sound.play("chisporroteo");
-      paco(CARDS[e.id].cero ? "quemadoCero" : "quemado", { n, d: TYPE_INFO[e.t].label.toLowerCase() });
+      comanda(SHOUT.quemado, "s-quemado", CARDS[e.id].cero ? "quemadoCero" : "quemado", { n, d: TYPE_INFO[e.t].label.toLowerCase() }, 0.9);
       break;
     }
     case "banyo":
       Sound.play("cisterna");
       bigPop("🚽", `${n} se va al baño`);
-      paco("banyo", { n });
+      comanda(SHOUT.banyo, "s-banyo", "banyo", { n }, 0.9);
       break;
     case "cumple":
       fly(from, find(e.id));
       Sound.play("matasuegras"); Sound.play("aplausos", { at: 0.6, vol: 0.6 });
       bigPop("🎂", `¡Cumple de ${n}!`);
-      paco("cumple", { n });
+      comanda(SHOUT.cumple, "s-cumple", "cumple", { n }, 1);
       break;
     case "sentido":
       Sound.play("fiu");
       bigPop(G.dir === 1 ? "↻" : "↺", "Cambio de sentido");
-      paco("sentido", { n });
+      comanda(SHOUT.sentido, "s-sentido", "sentido", { n }, 0.5);
       break;
     case "pasa": Sound.play("pop"); paco("pasa", { n }); break;
     case "cuenta":
       Sound.play("caja");
       showBillBar();
-      paco(e.forced && e.early ? "cuentaObligada" : "cuenta", { n });
+      comanda(SHOUT.cuenta, "s-cuenta", e.forced && e.early ? "cuentaObligada" : "cuenta", { n }, 1);
       break;
-    case "propina": fly(from, find(e.id)); Sound.play("moneda"); paco("propina", { n }); updateBillBar(); break;
-    case "medias": Sound.play("picado"); bigPop("✂️", `${n} y ${nm(e.target)} a medias`); paco("medias", { n, o: nm(e.target) }); break;
-    case "pachas": Sound.play("picado"); bigPop("🤝", "¡A pachas!"); paco("pachas", { n }); break;
+    case "propina": fly(from, find(e.id)); Sound.play("campana"); comanda(SHOUT.propina, "s-propina", "propina", { n }, 0.6); updateBillBar(); break;
+    case "medias": Sound.play("picado"); bigPop("✂️", `${n} y ${nm(e.target)} a medias`); comanda(SHOUT.medias, "s-medias", "medias", { n, o: nm(e.target) }, 1); break;
+    case "pachas": Sound.play("picado"); bigPop("🤝", "¡A pachas!"); comanda(SHOUT.pachas, "s-pachas", "pachas", { n }, 1); break;
     case "cobro": hideBillBar(); playTicket(); return;
     case "bar":
       hideBillBar();
       shownTotal = 0; setTotal(0);
       Sound.play("entra");
-      paco("bar", { b: G.bar });
+      comanda(SHOUT.bar, "s-bar", "bar", { b: G.bar }, 1);
       bigPop("🍻", G.bar, "bar");
       break;
   }
@@ -679,7 +709,7 @@ async function playTicket() {
     <div class="payers" id="payers"></div>
   </div>`;
   ov.classList.add("on");
-  Sound.duck(0.12);
+  Sound.duck(0.35);
   await sleep(600);
   const box = $("#tk-lines");
   const gap = esLigero() ? 140 : Math.max(120, Math.min(300, 3200 / Math.max(1, lines.length)));
@@ -728,7 +758,7 @@ async function playTicket() {
   ticketDoneFor = round;
   ticketDoneAt = Date.now();
   busy = false;
-  Sound.duck();
+  Sound.duck(1);
   if (G.phase === "end") { Sound.play("ovacion"); paco("fin"); setTimeout(renderEnd, 600); return; }
   if (G.phase === "discard" && !pendingDiscard) {
     nt.insertAdjacentHTML("beforeend", `<p class="waiting">Esperando a que ${esc(n)} elija qué cartas tira…</p>`);
@@ -744,6 +774,7 @@ async function playTicket() {
 
 function renderEnd() {
   view = "end";
+  Sound.scene("fin");
   const rank = G.ranking || [...G.order].sort((a, b) => G.savings[b] - G.savings[a]);
   const top = rank.slice(0, 3);
   const podium = [top[1], top[0], top[2]].map((u, i) => u ? `<div class="pod p${[2, 1, 3][i]}">
@@ -793,7 +824,7 @@ setInterval(async () => {
     const t = await (await fetch(`js/version.js?t=${Date.now()}`, { cache: "no-store" })).text();
     const v = /VERSION\s*=\s*"([^"]+)"/.exec(t)?.[1];
     if (v && v !== VERSION) {
-      await Promise.all(["index.html", "play.html", "css/style.css", "js/host.js", "js/player.js", "js/rules.js", "js/cards.js", "js/cardview.js", "js/paco.js", "js/sound.js", "js/version.js"]
+      await Promise.all(["index.html", "play.html", "css/style.css", "js/host.js", "js/player.js", "js/rules.js", "js/cards.js", "js/cardview.js", "js/paco.js", "js/sound.js", "js/voz.js", "js/version.js"]
         .map((f) => fetch(f, { cache: "reload" }).catch(() => {})));
       location.reload();
     }

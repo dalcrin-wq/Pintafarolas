@@ -388,3 +388,10 @@ body.player .btn.big { font-size: 23px; padding: 16px 22px; }
 .rules h2 { margin: 0; font-family: "Knewave", sans-serif; font-weight: 400; color: var(--wine); }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 120px); background: var(--ink); color: var(--cream); padding: 12px 18px; border-radius: 14px; font-weight: 800; z-index: 99; transition: transform .25s; max-width: 90vw; text-align: center; }
 #toast.on { transform: translate(-50%, 0); }
+
+/* Paco cantando la comanda */
+.bubble.shout { font-family: "Knewave", "Nunito", sans-serif; font-weight: 400; font-size: 36px; color: var(--wine); background: #fff7e0; border: 4px solid var(--wine); letter-spacing: .3px; }
+.bubble.shout::before { border-right-color: var(--wine); }
+.paco.talk .bubble.shout { animation: shout .45s cubic-bezier(.2, 1.6, .5, 1); }
+@keyframes shout { from { transform: scale(.6) rotate(-4deg); } }
+.settings-page .set-row { margin-bottom: 18px; }

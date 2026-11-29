@@ -9,36 +9,73 @@ export const TYPE_INFO = {
   verdura: { label: "Verdura", color: "#4f8a35", soft: "#dbe9c8", em: "🥔" },
 };
 
+// [precio, nombre, dibujo, lo que canta Paco a la cocina]
 const TAPAS = {
   carne: [
-    [10, "Fuet de la nevera", "🌭"], [10, "Montadito de lomo", "🥪"], [15, "Albóndigas de la abuela", "🧆"],
-    [20, "Croquetas de jamón", "🥟"], [20, "Pincho moruno", "🍢"], [25, "Callos, para valientes", "🍲"],
-    [30, "Morcilla de Burgos", "🌭"], [30, "Chorizo a la sidra", "🔥"], [35, "Torreznos crujientes", "🥓"],
-    [40, "Carrilleras al vino", "🍖"], [45, "Rabo de toro", "🐂"], [50, "Secreto ibérico", "🤫"],
-    [55, "Cachopo para seis", "🥩"], [60, "Jamón de bellota", "🍖"], [70, "Chuletón a la piedra", "🥩"],
-    [80, "Solomillo con foie", "👑"],
+    [10, "Montadito de lomo", "🥖", "¡Échame un montadito de lomo!"],
+    [10, "Chistorra", "🌭", "¡Una de chistorra, que pique!"],
+    [15, "Albóndigas en salsa", "🧆", "¡Albóndigas pa la mesa!"],
+    [20, "Croquetas de jamón", "🥟", "¡Media de croquetas, de las de la abuela!"],
+    [20, "Pincho moruno", "🍢", "¡Échame un pincho moruno!"],
+    [25, "Callos a la madrileña", "🍲", "¡Una de callos, bien calentitos!"],
+    [30, "Oreja a la plancha", "👂", "¡Oreja a la plancha, con su ajito!"],
+    [30, "Chorizo a la sidra", "🌭", "¡Chorizo a la sidra, marchando!"],
+    [35, "Torreznos de Soria", "🥓", "¡Torreznos, que crujan!"],
+    [40, "Flamenquín cordobés", "🥖", "¡Un flamenquín pa la mesa!"],
+    [45, "Carrillada al Pedro Ximénez", "🍖", "¡Carrillada, oído cocina!"],
+    [50, "Rabo de toro", "🐂", "¡Una de rabo de toro!"],
+    [55, "Secreto ibérico", "🥩", "¡Secreto ibérico, y no se lo digas a nadie!"],
+    [60, "Solomillo al whisky", "🥃", "¡Solomillo al whisky, marchando!"],
+    [70, "Chuletón", "🥩", "¡Un chuletón, vuelta y vuelta!"],
+    [80, "Jamón de bellota", "🍖", "¡Corta jamón del bueno, del de bellota!"],
   ],
   pescado: [
-    [10, "Boquerones en vinagre", "🐟"], [10, "Mejillones de lata", "🥫"], [15, "Gilda picantona", "🌶️"],
-    [20, "Calamares a la romana", "🦑"], [20, "Sardinas a la brasa", "🐟"], [25, "Puntillitas", "🦑"],
-    [30, "Tigres rebozados", "🐯"], [30, "Gambas al ajillo", "🦐"], [35, "Pulpo a feira", "🐙"],
-    [40, "Bacalao rebozado", "🐟"], [45, "Navajas a la plancha", "🔪"], [50, "Zamburiñas", "🐚"],
-    [55, "Chipis en su tinta", "🖤"], [60, "Cigalas", "🦞"], [70, "Erizos de mar", "🦔"],
-    [80, "Percebes a precio de oro", "💰"],
+    [10, "Boquerones en vinagre", "🐟", "¡Unos boquerones en vinagre!"],
+    [10, "Gilda", "🌶️", "¡Échame una gilda!"],
+    [15, "Mejillones al vapor", "🦪", "¡Mejillones al vapor, marchando!"],
+    [20, "Calamares a la romana", "🦑", "¡Una de calamares!"],
+    [20, "Chocos fritos", "🦑", "¡Una de chocos, de Huelva!"],
+    [25, "Pescaíto frito", "🐟", "¡Pescaíto frito pa la mesa!"],
+    [30, "Chipirones a la plancha", "🦑", "¡Unos chipirones a la plancha!"],
+    [30, "Gambas al ajillo", "🦐", "¡Gambas al ajillo, que chisporroteen!"],
+    [35, "Tigres", "🐯", "¡Una de tigres!"],
+    [40, "Pulpo a la gallega", "🐙", "¡Pulpo a la gallega, bien de pimentón!"],
+    [45, "Bacalao rebozado", "🐟", "¡Bacalao rebozado, marchando!"],
+    [50, "Sepia a la plancha", "🦑", "¡Sepia a la plancha, con su alioli!"],
+    [55, "Navajas", "🔪", "¡Unas navajas!"],
+    [60, "Zamburiñas", "🐚", "¡Zamburiñas pa la mesa!"],
+    [70, "Cigalas", "🦞", "¡Cigalas! ¡Hoy tiramos la casa por la ventana!"],
+    [80, "Percebes", "🦀", "¡Percebes! ¡Alguien ha cobrado hoy!"],
   ],
   verdura: [
-    [10, "Aceitunas «de cortesía»", "🫒"], [10, "Pan con tomate", "🍅"], [15, "Pimientos de Padrón", "🫑"],
-    [20, "Patatas bravas", "🥔"], [20, "Ensaladilla rusa", "🥗"], [25, "Tortilla (con cebolla)", "🍳"],
-    [30, "Champiñones al ajillo", "🍄"], [30, "Berenjenas con miel", "🍆"], [35, "Escalivada", "🫑"],
-    [40, "Calçots con romesco", "🧅"], [45, "Alcachofas confitadas", "🌿"], [50, "Pisto con huevo", "🍳"],
-    [55, "Espárragos de Navarra", "🌱"], [60, "Burrata con tomate", "🧀"], [70, "Trufa rallada encima de algo", "🍄"],
-    [80, "Ensalada «de autor»", "🎨"],
+    [10, "Aceitunas aliñadas", "🫒", "¡Unas aceitunas, de la casa!"],
+    [10, "Pan con tomate", "🍅", "¡Pan con tomate!"],
+    [15, "Pimientos de Padrón", "🫑", "¡Pimientos de Padrón, que unos pican y otros no!"],
+    [20, "Patatas bravas", "🥔", "¡Una de bravas!"],
+    [20, "Ensaladilla rusa", "🥗", "¡Una de ensaladilla!"],
+    [25, "Pincho de tortilla", "🍳", "¡Échame un pincho de tortilla!"],
+    [30, "Patatas alioli", "🧄", "¡Unas patatas alioli!"],
+    [30, "Champiñones al ajillo", "🍄", "¡Champiñones al ajillo, marchando!"],
+    [35, "Berenjenas con miel", "🍆", "¡Berenjenas con miel!"],
+    [40, "Salmorejo", "🍅", "¡Un salmorejo fresquito!"],
+    [45, "Huevos rotos", "🍳", "¡Huevos rotos, que se rompan solos!"],
+    [50, "Pisto manchego", "🥘", "¡Una de pisto!"],
+    [55, "Escalivada", "🫑", "¡Escalivada pa la mesa!"],
+    [60, "Queso manchego", "🧀", "¡Una tabla de manchego!"],
+    [70, "Alcachofas confitadas", "🌿", "¡Alcachofas, oído cocina!"],
+    [80, "Espárragos de Navarra", "🌱", "¡Espárragos de Navarra, de los gordos!"],
   ],
 };
 
-const VINOS = ["Tinto de la casa", "Vermut de grifo", "Cava", "Rosado fresquito", "Albariño",
-  "Priorat", "Ribera", "Rioja", "Txakoli", "Vino de la tierra"];
-const CAFES = ["Cortado", "Carajillo", "Café solo", "Bombón", "Descafeinado de máquina", "Café con hielo"];
+const VINOS = [
+  ["Tinto de la casa", "¡Un tinto de la casa!"], ["Vermut de grifo", "¡Vermut de grifo, con su aceituna!"],
+  ["Cava", "¡Cava, que hay algo que celebrar!"], ["Tinto de verano", "¡Un tinto de verano!"],
+  ["Albariño", "¡Una de albariño, bien fresquito!"], ["Manzanilla", "¡Una manzanilla de Sanlúcar!"],
+  ["Ribera", "¡Un Ribera!"], ["Rioja", "¡Un Rioja pa la mesa!"], ["Fino", "¡Un fino!"],
+  ["Sangría", "¡Una jarra de sangría!"],
+];
+const CAFES = [["Cortado", "¡Un cortado!"], ["Carajillo", "¡Un carajillo, de coñac!"], ["Café solo", "¡Un solo!"],
+  ["Bombón", "¡Un bombón!"], ["Descafeinado de máquina", "¡Un descafeinado… de máquina!"], ["Café con hielo", "¡Un café con hielo!"]];
 const BANYOS = ["Voy un momento al baño", "¿Dónde está el servicio?", "Ahora vuelvo", "Me llaman, salgo",
   "Voy a fumar (no fumo)", "Lavo las manos y vuelvo"];
 
@@ -60,9 +97,9 @@ export const CARDS = {};
 let n = 0;
 const add = (c) => { const id = "c" + (n++); CARDS[id] = { id, ...c }; };
 
-for (const t of TYPES) for (const [v, name, em] of TAPAS[t]) add({ k: "tapa", t, v, name, em });
-VINOS.forEach((name) => add({ k: "vino", name, em: "🍷" }));
-CAFES.forEach((name) => add({ k: "cafe", name, em: "☕", v: 10 }));
+for (const t of TYPES) for (const [v, name, em, grito] of TAPAS[t]) add({ k: "tapa", t, v, name, em, grito });
+VINOS.forEach(([name, grito]) => add({ k: "vino", name, em: name === "Sangría" ? "🍹" : name === "Cava" ? "🥂" : "🍷", grito }));
+CAFES.forEach(([name, grito]) => add({ k: "cafe", name, em: "☕", v: 10, grito }));
 [-10, -10, -20, -20, -30].forEach((v) => add({ k: "quemado", v, name: `Quemado ${v} €`, em: "🔥" }));
 add({ k: "quemado", v: 0, cero: true, name: "Quemado entero", em: "🔥" });
 BANYOS.forEach((name) => add({ k: "banyo", name, em: "🚽" }));
@@ -88,5 +125,5 @@ export const BARES = [
   "Bar Manolo", "Casa Pepe", "La Taberna del Tuerto", "Bodega El Tapón", "Cervecería La Espuma",
   "Bar Los Amigos (de nadie)", "El Rincón del Moroso", "Mesón El Cuñado", "Bar La Esquina", "Tasca La Dolorosa",
   "Bar Paco (cerrado por vacaciones, abierto hoy)", "El Chiringuito de Alella", "Bodegas El Último Trago",
-  "La Croqueta Feliz", "Bar El Bombero Sediento",
+  "La Croqueta Feliz", "Bar El Bombero Sediento", "Taberna El Albero", "Casa Lola (desde 1972)", "Bodega La Feria", "Bar Los Caracoles", "Freiduría La Gamba Alegre",
 ];

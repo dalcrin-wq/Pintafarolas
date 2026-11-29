@@ -2,7 +2,7 @@
 //  · Muestras: los efectos de Garabatrola (../audio/sfx), que son de casa.
 //  · Sintetizados con Web Audio: corcho, cisterna, caja registradora, matasuegras, chisporroteo,
 //    cucharilla en la taza y el «fiuuu» del cambio de sentido.
-//  · Música: los temas de sala de Garabatrola, bajitos, encadenados.
+//  · Música: rumba flamenca propia (tools/musica.py) y murmullo de bar, en bucle sin corte.
 const BASE = "../audio/";
 const SAMPLES = {
   pop: ["pop-1", "pop-2"], tic: ["tic-1", "tic-2"], entrega: ["entrega"], fanfarria: ["fanfarria"],
@@ -13,7 +13,7 @@ const SAMPLES = {
 const VOL = { pop: 0.5, tic: 0.5, entrega: 0.5, fanfarria: 0.7, redoble: 0.75, aplausos: 0.8, ovacion: 0.9, jugar: 0.8,
   click: 0.5, entra: 0.6, picado: 0.7, puntos: 0.35, fallo: 0.6, acierto: 0.6, revelar: 0.6 };
 
-let ctx = null, out = null, enabled = true, musicOn = true;
+let ctx = null, out = null, enabled = true, musicOn = true, scene = "menu";
 const buf = {}, loading = {};
 
 function ac() {
@@ -107,6 +107,13 @@ const SYNTH = {
     n.connect(f).connect(g).connect(out); n.start(t);
     tone(c, "sine", 140, 70, t, 0.08, 0.25);
   },
+  // Campana del bote (cuando cae propina, en los bares se toca y se grita «¡bote!»).
+  campana(c, t) {
+    for (let i = 0; i < 2; i++) {
+      const tt = t + i * 0.32;
+      for (const [r, v, d] of [[1, 0.25, 1.6], [2.76, 0.12, 0.9], [5.4, 0.06, 0.5], [8.9, 0.03, 0.3]]) tone(c, "sine", 880 * r, 0, tt, d, v);
+    }
+  },
   // Moneda.
   moneda(c, t) { tone(c, "square", 988, 0, t, 0.08, 0.06); tone(c, "square", 1319, 0, t + 0.08, 0.3, 0.06); },
   // Ticket imprimiéndose (una línea).
@@ -117,37 +124,73 @@ const SYNTH = {
   },
 };
 
-/* ---------- Música ---------- */
-const SALA = ["sala1", "sala2", "sala3"];
-let mEl = null, mIdx = Math.floor(Math.random() * 3), mVol = 0.32;
-function musicEl() {
-  if (mEl) return mEl;
-  mEl = new Audio(); mEl.preload = "auto";
-  mEl.onended = () => { mIdx = (mIdx + 1) % SALA.length; mEl.src = `${BASE}musica/${SALA[mIdx]}.mp3`; mEl.play().catch(() => {}); };
-  mEl.src = `${BASE}musica/${SALA[mIdx]}.mp3`;
-  return mEl;
+/* ---------- Música y ambiente (bucles sin corte con Web Audio) ---------- */
+// Rumba flamenca y murmullo de bar sintetizados en tools/musica.py.
+const TRACKS = { sala: "audio/rumba-sala.mp3", bar: "audio/rumba-bar.mp3", murmullo: "audio/murmullo.mp3" };
+const loopBuf = {}, loopLoad = {};
+function loadLoop(k) {
+  const c = ac(); if (!c) return Promise.resolve(null);
+  return (loopLoad[k] ||= fetch(TRACKS[k]).then((r) => r.arrayBuffer())
+    .then((b) => new Promise((ok, ko) => c.decodeAudioData(b, ok, ko))).then((b) => (loopBuf[k] = b)).catch(() => null));
+}
+const lanes = { music: { gain: null, src: null, key: null, vol: 0.3 }, amb: { gain: null, src: null, key: null, vol: 0.22 } };
+let ambOn = true, duckK = 1;
+function laneGain(l) {
+  if (!l.gain) { l.gain = ctx.createGain(); l.gain.gain.value = 0; l.gain.connect(out); }
+  return l.gain;
+}
+function target(l, name) { return (name === "music" ? (musicOn ? l.vol : 0) : (ambOn ? l.vol : 0)) * (name === "music" ? duckK : 1); }
+async function playLoop(name, key) {
+  const c = ac(); if (!c) return;
+  const l = lanes[name];
+  if (l.key === key && l.src) { const g = laneGain(l); g.gain.setTargetAtTime(target(l, name), c.currentTime, 0.4); return; }
+  l.key = key;
+  const buf = key ? await loadLoop(key) : null;
+  if (l.key !== key) return; // ha cambiado mientras cargaba
+  const g = laneGain(l);
+  const old = l.src;
+  if (old) { const og = old._g; og.gain.setTargetAtTime(0, c.currentTime, 0.5); setTimeout(() => { try { old.stop(); } catch {} }, 2500); }
+  l.src = null;
+  if (!buf) return;
+  const s = c.createBufferSource(), sg = c.createGain();
+  s.buffer = buf; s.loop = true; s._g = sg;
+  sg.gain.value = 0; sg.gain.setTargetAtTime(1, c.currentTime, 0.6);
+  s.connect(sg).connect(g);
+  s.start(0, name === "amb" ? Math.random() * buf.duration : 0);
+  l.src = s;
+  g.gain.setTargetAtTime(target(l, name), c.currentTime, 0.5);
 }
 
 export const Sound = {
   unlock() {
     const c = ac(); c?.resume?.();
     Object.values(SAMPLES).flat().forEach(load);
-    if (musicOn && enabled) this.music(true);
+    Object.keys(TRACKS).forEach(loadLoop);
+    this.scene(scene);
   },
   setEnabled(v) {
     enabled = !!v;
     if (out) out.gain.value = enabled ? 0.9 : 0;
-    if (mEl) mEl.muted = !enabled;
   },
   get enabled() { return enabled; },
-  setMusic(v) { musicOn = !!v; this.music(musicOn); },
+  setMusic(v) { musicOn = !!v; this.scene(scene); },
   get musicOn() { return musicOn; },
-  music(on) {
-    const m = musicEl();
-    if (on && musicOn) { m.volume = mVol; m.muted = !enabled; m.play().catch(() => {}); } else m.pause();
+  setAmbient(v) { ambOn = !!v; this.scene(scene); },
+  /** Qué suena de fondo: "menu" (rumba tranquila), "sala" (rumba tranquila + algo de gente), "bar" (rumba con palmas + bar lleno), "fin". */
+  scene(name) {
+    scene = name;
+    if (!ctx) return;
+    const m = { menu: "sala", sala: "sala", bar: "bar", fin: "bar" }[name] || null;
+    lanes.amb.vol = name === "bar" ? 0.24 : name === "sala" ? 0.13 : name === "fin" ? 0.18 : 0;
+    playLoop("music", m);
+    playLoop("amb", lanes.amb.vol ? "murmullo" : null);
   },
-  /** Baja la música un rato (para el ticket y el final). */
-  duck(v) { if (mEl) mEl.volume = v ?? mVol; },
+  /** Baja la música un rato (mientras habla Paco, el ticket…). v = 0..1 respecto a lo normal. */
+  duck(v = 1) {
+    duckK = v;
+    const l = lanes.music;
+    if (ctx && l.gain) l.gain.gain.setTargetAtTime(target(l, "music"), ctx.currentTime, 0.15);
+  },
   play(name, { at = 0, vol = 1, rate = 1 } = {}) {
     if (!enabled) return;
     const c = ac(); if (!c) return;
